@@ -79,13 +79,18 @@ export function createScene(sceneConfig = {}) {
   );
   scene.add(ambient);
 
+  const portraitPhone = window.matchMedia('(max-width: 700px) and (orientation: portrait) and (pointer: coarse)');
+
   function onResize() {
-    const { width, height } = getViewportSize();
+    const { width, height } = portraitPhone.matches
+      ? canvas.getBoundingClientRect()
+      : getViewportSize();
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    renderer.setSize(width, height, true);
+    renderer.setSize(width, height, !portraitPhone.matches);
   }
   window.addEventListener('resize', onResize);
+  if (isMobile) window.visualViewport?.addEventListener('resize', onResize);
   onResize();
 
   return { scene, camera, renderer };
