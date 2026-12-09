@@ -115,7 +115,7 @@ canvas {
 
 @media (min-width: 701px) and (orientation: landscape) {
   #tray {
-    left: 16px;
+    left: 32px;
   }
 
   #tray img[data-object-id="full_face"] {
