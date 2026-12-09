@@ -115,7 +115,7 @@ canvas {
 
 @media (max-width: 700px) and (orientation: portrait) and (pointer: coarse) {
   body {
-    --phone-tray-height: calc(77px + env(safe-area-inset-bottom));
+    --phone-tray-height: calc(138px + env(safe-area-inset-bottom));
   }
 
   #tray,
@@ -125,14 +125,13 @@ canvas {
     height: var(--phone-tray-height);
     max-height: none;
     touch-action: none;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: 63px 56px;
+    place-items: center;
+    gap: 6px;
     padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
+    overflow: hidden;
     border-top: 1px solid #343434;
     user-select: none;
     -webkit-touch-callout: none;
@@ -140,14 +139,12 @@ canvas {
 
   #tray img,
   #tray .refresh {
-    flex: 0 0 56px;
     width: 56px;
     height: 56px;
     object-fit: contain;
   }
 
   #tray img[data-object-id="full_face"] {
-    flex-basis: 63px;
     width: 63px;
     height: 63px;
     transform: scaleX(1.10);
