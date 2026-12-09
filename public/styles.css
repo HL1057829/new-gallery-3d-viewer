@@ -150,7 +150,7 @@ canvas {
     flex-basis: 63px;
     width: 63px;
     height: 63px;
-    transform: scaleX(1.05);
+    transform: scaleX(1.10);
   }
 
   #tray img[data-object-id="plunger1"] {
