@@ -105,3 +105,53 @@ canvas {
   pointer-events: none; /* allow tray events while canvas renders above */
   background: transparent;
 }
+
+#tray.mobile-tray {
+  max-height: calc(100dvh - 24px);
+  overflow: hidden auto;
+  touch-action: pan-y;
+  padding-bottom: 12px;
+}
+
+@media (max-width: 700px) and (orientation: portrait) and (pointer: coarse) {
+  body {
+    --phone-tray-height: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  #tray,
+  #tray.mobile-tray {
+    top: calc(100dvh - var(--phone-tray-height));
+    width: 100%;
+    height: var(--phone-tray-height);
+    max-height: none;
+    touch-action: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    border-top: 1px solid #343434;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  #tray img,
+  #tray .refresh {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+  }
+
+  #tray .refresh {
+    font-size: 36px;
+  }
+
+  #app {
+    width: 100vw !important;
+    height: calc(100dvh - var(--phone-tray-height)) !important;
+  }
+}
