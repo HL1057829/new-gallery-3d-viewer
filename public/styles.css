@@ -115,7 +115,7 @@ canvas {
 
 @media (min-width: 701px) and (orientation: landscape) {
   #tray img[data-object-id="full_face"] {
-    transform: scale(1.35);
+    transform: scale(1.50, 1.35);
     transform-origin: left center;
   }
 }
