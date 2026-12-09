@@ -146,6 +146,16 @@ canvas {
     object-fit: contain;
   }
 
+  #tray img[data-object-id="full_face"] {
+    flex-basis: 62px;
+    width: 62px;
+    height: 62px;
+  }
+
+  #tray img[data-object-id="plunger1"] {
+    padding: 4px;
+  }
+
   #tray .refresh {
     font-size: 36px;
   }
