@@ -27,8 +27,10 @@ installAudioPathFix();
   initTray({ accessories, loadAccessory });
 
   const baseCameraZ = camera.position.z;
+  const portraitPhone = window.matchMedia('(max-width: 700px) and (orientation: portrait) and (pointer: coarse)').matches;
+  const fitPadding = base.scene?.fitPadding ?? 1.0;
   const fitDistance = fitCameraToModel(camera, model, {
-    padding: base.scene?.fitPadding ?? 1.0,
+    padding: portraitPhone ? fitPadding * 0.9 : fitPadding,
     portraitScale: base.scene?.fitPaddingPortraitScale ?? 1.25
   });
   const adjustedInteraction = scaleZoomRange(base.interaction || {}, baseCameraZ, fitDistance);
