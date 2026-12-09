@@ -118,6 +118,10 @@ canvas {
     left: 32px;
   }
 
+  #tray img[data-object-id] {
+    scale: 1.10;
+  }
+
   #tray img[data-object-id="full_face"] {
     transform: scale(1.50, 1.35);
     transform-origin: center;
