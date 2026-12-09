@@ -113,6 +113,13 @@ canvas {
   padding-bottom: 12px;
 }
 
+@media (min-width: 701px) and (orientation: landscape) {
+  #tray img[data-object-id="full_face"] {
+    transform: scale(1.15);
+    transform-origin: left center;
+  }
+}
+
 @media (max-width: 700px) and (orientation: portrait) and (pointer: coarse) {
   body {
     --phone-tray-height: calc(138px + env(safe-area-inset-bottom));
