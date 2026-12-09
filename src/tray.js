@@ -13,10 +13,20 @@ export function initTray({ accessories = [], loadAccessory = null } = {}) {
   tray.replaceChildren();
   if (accessories.length === 0) return;
 
+  // On phones the thumbnails can extend beyond the viewport. Make only
+  // the tray scrollable so every mask remains reachable; the canvas and 3D
+  // interaction are otherwise untouched.
+  if (isNarrowTouchDevice()) {
+    tray.style.maxHeight = 'calc(100dvh - 24px)';
+    tray.style.overflowY = 'auto';
+    tray.style.overflowX = 'hidden';
+    tray.style.webkitOverflowScrolling = 'touch';
+    tray.style.touchAction = 'pan-y';
+    tray.style.paddingBottom = '12px';
+    tray.style.boxSizing = 'border-box';
+  }
+
   const tooltip = ensureTooltip();
-  const portraitPhone = window.matchMedia('(max-width: 700px) and (orientation: portrait) and (pointer: coarse)');
-  let gesture = null;
-  tray.classList.toggle('mobile-tray', /iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
 
   const refreshBtn = document.createElement('button');
   refreshBtn.type = 'button';
@@ -75,22 +85,6 @@ export function initTray({ accessories = [], loadAccessory = null } = {}) {
   // continues unchanged.
   tray.addEventListener('pointerdown', async (event) => {
     const target = event.target?.closest?.('[data-object-id]');
-    if (portraitPhone.matches && event.pointerType === 'touch' && event.isTrusted &&
-        !event.target.closest('button')) {
-      event.stopImmediatePropagation();
-      if (event.isPrimary) {
-        gesture = {
-          id: event.pointerId,
-          target,
-          x: event.clientX,
-          y: event.clientY,
-          scrollLeft: tray.scrollLeft,
-          direction: null,
-          latest: event
-        };
-      }
-      return;
-    }
     if (!target || target.dataset.modelReady === 'true' || !loadAccessory) return;
 
     const accessory = byId.get(target.dataset.objectId);
@@ -128,47 +122,6 @@ export function initTray({ accessories = [], loadAccessory = null } = {}) {
     }
   }, true);
 
-  // Lock to the first gesture direction so scrolling never starts a model drag.
-  window.addEventListener('pointermove', async (event) => {
-    const current = gesture;
-    if (!current || event.pointerId !== current.id) return;
-    current.latest = event;
-    const dx = event.clientX - current.x;
-    const dy = event.clientY - current.y;
-
-    if (!current.direction && Math.max(Math.abs(dx), Math.abs(dy)) >= 8) {
-      current.direction = current.target && dy < -Math.abs(dx) ? 'drag' : 'scroll';
-      hideTooltip();
-      if (current.direction === 'drag') {
-        const { target } = current;
-        try {
-          if (loadAccessory && target.dataset.modelReady !== 'true') {
-            const loaded = await loadAccessory(byId.get(target.dataset.objectId));
-            if (!loaded) return;
-            target.dataset.modelReady = 'true';
-          }
-          if (gesture !== current) return;
-          const { clientX, clientY, pointerId, pointerType } = current.latest;
-          target.dispatchEvent(new PointerEvent('pointerdown', {
-            bubbles: true, cancelable: true, clientX, clientY, pointerId, pointerType,
-            isPrimary: true, button: 0, buttons: 1
-          }));
-        } catch (error) {
-          console.error('Failed to start accessory drag', error);
-        }
-      }
-    }
-
-    if (current.direction === 'scroll') tray.scrollLeft = current.scrollLeft - dx;
-  });
-
-  function endGesture(event) {
-    if (gesture?.id === event.pointerId) gesture = null;
-  }
-
-  window.addEventListener('pointerup', endGesture);
-  window.addEventListener('pointercancel', endGesture);
-
   function showTooltip(el) {
     tooltip.textContent = el.dataset.tooltip || '';
     updateTooltipPosition(el);
@@ -182,10 +135,13 @@ export function initTray({ accessories = [], loadAccessory = null } = {}) {
   function updateTooltipPosition(el) {
     const rect = el.getBoundingClientRect();
     tooltip.style.left = `${rect.left + rect.width / 2}px`;
-    tooltip.style.top = portraitPhone.matches
-      ? `${rect.top - tooltip.offsetHeight}px`
-      : `${rect.bottom}px`;
+    tooltip.style.top = `${rect.bottom}px`;
   }
+}
+
+function isNarrowTouchDevice() {
+  return window.matchMedia?.('(pointer: coarse) and (max-width: 700px)').matches
+    || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 }
 
 function ensureTooltip() {
