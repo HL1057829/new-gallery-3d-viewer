@@ -153,7 +153,7 @@ canvas {
   }
 
   #tray img[data-object-id="plunger1"] {
-    padding: 1px;
+    padding: 3px;
   }
 
   #tray .refresh {
