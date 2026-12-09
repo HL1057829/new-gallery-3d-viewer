@@ -115,7 +115,7 @@ canvas {
 
 @media (max-width: 700px) and (orientation: portrait) and (pointer: coarse) {
   body {
-    --phone-tray-height: calc(81px + env(safe-area-inset-bottom));
+    --phone-tray-height: calc(77px + env(safe-area-inset-bottom));
   }
 
   #tray,
@@ -147,13 +147,13 @@ canvas {
   }
 
   #tray img[data-object-id="full_face"] {
-    flex-basis: 67px;
-    width: 67px;
-    height: 67px;
+    flex-basis: 63px;
+    width: 63px;
+    height: 63px;
   }
 
   #tray img[data-object-id="plunger1"] {
-    padding: 7px;
+    padding: 4px;
   }
 
   #tray .refresh {
