@@ -122,6 +122,10 @@ canvas {
     padding-block: 64px;
   }
 
+  #tray .refresh {
+    transform: translateY(-12px);
+  }
+
   #tray img[data-object-id] {
     width: 100%;
     max-height: 100%;
