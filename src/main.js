@@ -24,7 +24,11 @@ installAudioPathFix();
   const baseRadius = Number.isFinite(baseMeta?.radius) && baseMeta.radius > 0 ? baseMeta.radius : 1;
 
   const loadAccessory = (entry) => loadAccessoryModel(scene, entry, baseSize, baseRadius, debug);
-  initTray({ accessories, loadAccessory });
+  const tray = initTray({
+    accessories,
+    loadAccessory,
+    onUndo: () => drag?.undoLastPlacement()
+  });
 
   const baseCameraZ = camera.position.z;
   const portraitPhone = window.matchMedia('(max-width: 700px) and (orientation: portrait) and (pointer: coarse)').matches;
@@ -43,13 +47,14 @@ installAudioPathFix();
   const adjustedInteraction = scaleZoomRange(base.interaction || {}, baseCameraZ, fitDistance);
   const interactions = createInteractionController(model, camera, renderer.domElement, adjustedInteraction, debug || {});
 
-  initDrag({
+  const drag = initDrag({
     scene, camera, renderer, interaction: interactions, accessories,
     baseSize, baseRadius, baseSizeRank, baseModel: model, baseName: base.name,
     visibilityIntervalMs: base?.interaction?.socketVisibilityIntervalMs,
     dragOpacity: base?.interaction?.dragOpacity,
     socketSelectionRadius: base?.interaction?.socketSelectionRadius,
     dragPlaneRadiusScale: base?.interaction?.dragPlaneRadiusScale,
+    onUndoAvailabilityChange: (available) => tray?.setUndoAvailable(available),
     loadAccessory
   });
 

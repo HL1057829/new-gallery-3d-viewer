@@ -32,6 +32,7 @@ export function initDrag(options) {
     baseModel,
     baseName,
     attachedParents = [],
+    onUndoAvailabilityChange = () => {},
     dragOpacity = 0.5,
     socketSelectionRadius = 0.25,
     dragPlaneRadiusScale = 1.02
@@ -47,6 +48,7 @@ export function initDrag(options) {
   let attachedSources = normalizeParentSources(attachedParents);
   let sharedMarker = null;
   const occupiedSockets = new Set();
+  const placements = [];
   const snapAudio = createSnapAudio('/sounds/attach.wav');
 
   tray.addEventListener('pointerdown', onPointerDown);
@@ -54,7 +56,18 @@ export function initDrag(options) {
   window.addEventListener('pointerup', onPointerUp);
   window.addEventListener('pointercancel', onPointerUp);
 
+  function undoLastPlacement() {
+    if (active || placements.length === 0) return;
+
+    const { model, parentSocketKey } = placements.pop();
+    model.removeFromParent();
+    occupiedSockets.delete(parentSocketKey);
+    attachedSources = attachedSources.filter((source) => source.model !== model);
+    onUndoAvailabilityChange(placements.length > 0);
+  }
+
   function onPointerDown(event) {
+    if (active) return;
     const target = event.target?.closest?.('[data-object-id]');
     if (!target) return;
     const objectId = target.dataset.objectId;
@@ -100,6 +113,7 @@ clone.traverse((node) => {
     const plane = makePlane(camera, baseAnchor);
     active = {
       model: clone,
+      pointerId: event.pointerId,
       plane,
       thumbEl: target,
       objectId,
@@ -127,14 +141,14 @@ clone.traverse((node) => {
   }
 
   function onPointerMove(event) {
-    if (!active || active.returning) return;
+    if (!active || active.returning || event.pointerId !== active.pointerId) return;
     updatePointerFromEvent(event);
     updateModelPosition();
     logSnapCandidates();
   }
 
   function onPointerUp(event) {
-    if (!active) return;
+    if (!active || active.returning || event.pointerId !== active.pointerId) return;
     if (event.target?.releasePointerCapture) {
       try {
         event.target.releasePointerCapture(event.pointerId);
@@ -456,7 +470,8 @@ clone.traverse((node) => {
     model.scale.copy(storedScale);
     model.updateMatrixWorld(true);
 
-    occupiedSockets.add(socketKey(parent));
+    const parentSocketKey = socketKey(parent);
+    occupiedSockets.add(parentSocketKey);
 
     restoreModelOpacity(model);
 
@@ -474,6 +489,7 @@ clone.traverse((node) => {
           : Infinity
       }
     ];
+    placements.push({ model, parentSocketKey });
 
     console.info('Attached accessory', {
       accessory: active.objectId,
@@ -509,6 +525,7 @@ clone.traverse((node) => {
     }
     active = null;
     interaction.enable();
+    onUndoAvailabilityChange(placements.length > 0);
   }
 
   function isVisibleParentSocket(socket, cam, occluder) {
@@ -558,6 +575,8 @@ clone.traverse((node) => {
       return isVisibleParentSocket(p, camera, occluders);
     });
   }
+
+  return { undoLastPlacement };
 }
 
 function relativeScale(entry, baseSize, baseRadius, accessoryRadius) {

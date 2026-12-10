@@ -6,7 +6,7 @@
  * Piggy Face, Rabbit Ear, Rabbit Nose, Bear Nose, and Plunger 1.
  * Bear Ear, Plunger 2, and Wing remain available as underlying models but are not shown as tray items.
  */
-export function initTray({ accessories = [], loadAccessory = null } = {}) {
+export function initTray({ accessories = [], loadAccessory = null, onUndo } = {}) {
   const tray = document.getElementById('tray');
   if (!tray) return;
 
@@ -18,13 +18,26 @@ export function initTray({ accessories = [], loadAccessory = null } = {}) {
   let gesture = null;
   tray.classList.toggle('mobile-tray', /iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
 
+  const actions = document.createElement('div');
+  actions.className = 'tray-actions';
+
+  const undoBtn = document.createElement('button');
+  undoBtn.type = 'button';
+  undoBtn.className = 'undo';
+  undoBtn.textContent = '↶';
+  undoBtn.title = 'Undo last placement';
+  undoBtn.setAttribute('aria-label', 'Undo last placement');
+  undoBtn.disabled = true;
+  undoBtn.addEventListener('click', () => onUndo?.());
+
   const refreshBtn = document.createElement('button');
   refreshBtn.type = 'button';
   refreshBtn.className = 'refresh';
   refreshBtn.textContent = '⟳';
   refreshBtn.setAttribute('aria-label', 'Refresh');
   refreshBtn.addEventListener('click', () => window.location.reload());
-  tray.appendChild(refreshBtn);
+  actions.append(undoBtn, refreshBtn);
+  tray.appendChild(actions);
 
   const visibleIds = [
     'full_face',
@@ -186,6 +199,12 @@ export function initTray({ accessories = [], loadAccessory = null } = {}) {
       ? `${rect.top - tooltip.offsetHeight}px`
       : `${rect.bottom}px`;
   }
+
+  return {
+    setUndoAvailable(available) {
+      undoBtn.disabled = !available;
+    }
+  };
 }
 
 function ensureTooltip() {

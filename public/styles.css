@@ -55,8 +55,18 @@ body {
   touch-action: none;
 }
 
-.refresh {
+.tray-actions {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  align-self: center;
   width: 100%;
+}
+
+.tray-actions button {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
   aspect-ratio: 2 / 1;
   display: flex;
   align-items: center;
@@ -69,6 +79,15 @@ body {
   font-size: 64px;
   cursor: pointer;
   pointer-events: auto;
+}
+
+.tray-actions .undo {
+  font-size: 38px;
+}
+
+.tray-actions button:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .tray-tooltip {
@@ -117,14 +136,32 @@ canvas {
   #tray {
     left: 56px;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: minmax(0, 1fr);
     align-items: center;
     padding-block: 64px;
   }
 
+  #tray .tray-actions {
+    width: 144px;
+    transform: translateY(-24px);
+  }
+
   #tray .refresh {
     font-size: 98.5px;
-    transform: translateY(-24px);
+  }
+
+  #tray .undo {
+    font-size: 56px;
+  }
+
+  #tray.mobile-tray .tray-actions {
+    width: 100%;
+    transform: none;
+  }
+
+  #tray.mobile-tray .tray-actions button {
+    font-size: 38px;
   }
 
   #tray img[data-object-id] {
@@ -172,8 +209,7 @@ canvas {
     -webkit-touch-callout: none;
   }
 
-  #tray img,
-  #tray .refresh {
+  #tray img {
     width: 56px;
     height: 56px;
     object-fit: contain;
@@ -189,9 +225,14 @@ canvas {
     padding: 3px;
   }
 
-  #tray .refresh {
+  #tray .tray-actions {
     order: 1;
-    font-size: 48px;
+    width: 100%;
+  }
+
+  #tray .tray-actions button {
+    height: 56px;
+    font-size: clamp(30px, 10vw, 48px);
   }
 
   #app {
