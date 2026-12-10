@@ -56,6 +56,7 @@ body {
 }
 
 .tray-actions {
+  --button-icon-inset: 12px;
   display: flex;
   align-items: center;
   justify-self: center;
@@ -82,7 +83,12 @@ body {
 }
 
 .tray-actions .undo {
+  padding-inline-start: var(--button-icon-inset);
   font-size: 38px;
+}
+
+.tray-actions .refresh {
+  padding-inline-end: var(--button-icon-inset);
 }
 
 .tray-actions button:disabled {
@@ -143,6 +149,7 @@ canvas {
   }
 
   #tray .tray-actions {
+    --button-icon-inset: 24px;
     width: 144px;
     transform: translateY(-24px);
   }
@@ -156,6 +163,7 @@ canvas {
   }
 
   #tray.mobile-tray .tray-actions {
+    --button-icon-inset: 12px;
     width: 100%;
     transform: none;
   }
