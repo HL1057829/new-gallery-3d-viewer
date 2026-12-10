@@ -134,7 +134,7 @@ canvas {
 
 @media (max-width: 700px) and (orientation: portrait) and (pointer: coarse) {
   body {
-    --phone-tray-height: calc(138px + env(safe-area-inset-bottom));
+    --phone-tray-height: calc(148px + env(safe-area-inset-bottom));
   }
 
   #tray,
@@ -149,7 +149,7 @@ canvas {
     grid-template-rows: 63px 56px;
     place-items: center;
     gap: 6px;
-    padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+    padding: 16px 10px calc(6px + env(safe-area-inset-bottom));
     overflow: hidden;
     border-top: 1px solid #343434;
     user-select: none;
