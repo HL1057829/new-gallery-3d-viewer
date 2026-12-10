@@ -175,6 +175,22 @@ canvas {
     font-size: 84px;
   }
 
+  #tray:not(.mobile-tray) .tray-actions {
+    display: contents;
+  }
+
+  #tray:not(.mobile-tray) .tray-actions button {
+    padding-inline: 0;
+  }
+
+  #tray:not(.mobile-tray) .refresh {
+    order: -2;
+  }
+
+  #tray:not(.mobile-tray) .undo {
+    order: -1;
+  }
+
   #tray.mobile-tray .tray-actions {
     --button-icon-inset: 12px;
     width: 100%;
@@ -203,6 +219,14 @@ canvas {
 
   #tray img[data-object-id="plunger1"] {
     transform: translateY(-10px);
+  }
+
+  #tray:not(.mobile-tray) img[data-object-id="full_face"] {
+    transform: scale(1.50, 1.35);
+  }
+
+  #tray:not(.mobile-tray) img[data-object-id="plunger1"] {
+    transform: none;
   }
 }
 
