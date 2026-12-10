@@ -25,7 +25,7 @@ export function initTray({ accessories = [], loadAccessory = null, onUndo } = {}
   const undoBtn = document.createElement('button');
   undoBtn.type = 'button';
   undoBtn.className = 'undo';
-  undoBtn.textContent = '↶';
+  undoBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h12a5 5 0 0 1 0 10h-3"/></svg>';
   undoBtn.title = 'Undo last placement';
   undoBtn.setAttribute('aria-label', 'Undo last placement');
   undoBtn.disabled = true;
@@ -34,7 +34,7 @@ export function initTray({ accessories = [], loadAccessory = null, onUndo } = {}
   const refreshBtn = document.createElement('button');
   refreshBtn.type = 'button';
   refreshBtn.className = 'refresh';
-  refreshBtn.textContent = '⟳';
+  refreshBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5v6h-6m6 0a8 8 0 1 0-.8 5"/></svg>';
   refreshBtn.setAttribute('aria-label', 'Refresh');
   refreshBtn.addEventListener('click', () => window.location.reload());
   actions.append(undoBtn, refreshBtn);

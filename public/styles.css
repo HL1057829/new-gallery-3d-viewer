@@ -83,13 +83,29 @@ body {
 }
 
 .tray-actions .undo {
-  -webkit-text-stroke: 0.025em currentColor;
   padding-inline-start: var(--button-icon-inset);
   font-size: 38px;
 }
 
 .tray-actions .refresh {
   padding-inline-end: var(--button-icon-inset);
+}
+
+.tray-actions svg {
+  display: block;
+  width: 0.72em;
+  flex: none;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tray-actions path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }
 
 .tray-actions button:disabled {
