@@ -124,7 +124,7 @@ canvas {
 
   #tray .refresh {
     font-size: 128px;
-    transform: translateY(-12px);
+    transform: translateY(-24px);
   }
 
   #tray img[data-object-id] {
