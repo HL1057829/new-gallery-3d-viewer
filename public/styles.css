@@ -295,7 +295,7 @@ canvas {
   }
 
   #tray.iphone-tray .undo svg {
-    translate: 3px 0;
+    translate: 5px 0;
   }
 
   #tray .tray-actions button {
