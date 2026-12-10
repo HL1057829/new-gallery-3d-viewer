@@ -30,7 +30,7 @@ installAudioPathFix();
   const portraitPhone = window.matchMedia('(max-width: 700px) and (orientation: portrait) and (pointer: coarse)').matches;
   const galleryLayout = window.matchMedia('(min-width: 701px) and (orientation: landscape)').matches;
   const fitPadding = base.scene?.fitPadding ?? 1.0;
-  const framingScale = galleryLayout ? 1 / (0.9 * 0.9) : 1;
+  const framingScale = galleryLayout ? 1 / 0.729 : 1;
   const fitDistance = fitCameraToModel(camera, model, {
     padding: fitPadding * framingScale * (portraitPhone ? 0.9 : 1),
     portraitScale: base.scene?.fitPaddingPortraitScale ?? 1.25
