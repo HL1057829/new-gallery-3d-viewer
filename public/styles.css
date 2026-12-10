@@ -115,11 +115,11 @@ canvas {
 
 @media (min-width: 701px) and (orientation: landscape) {
   #tray {
-    left: 32px;
+    left: 56px;
     display: grid;
     grid-auto-rows: minmax(0, 1fr);
     align-items: center;
-    padding-block: 44px;
+    padding-block: 64px;
   }
 
   #tray img[data-object-id] {
