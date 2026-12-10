@@ -232,6 +232,10 @@ canvas {
     translate: 0 6px;
   }
 
+  #tray:not(.mobile-tray) img[data-object-id="piggy_face1"] {
+    translate: 0 5px;
+  }
+
   #tray:not(.mobile-tray) img[data-object-id="plunger1"] {
     transform: none;
   }
