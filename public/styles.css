@@ -129,7 +129,7 @@ canvas {
   }
 
   #tray img[data-object-id="full_face"] {
-    transform: scale(1.50, 1.35);
+    transform: translateY(-14px) scale(1.50, 1.35);
     transform-origin: center;
   }
 
