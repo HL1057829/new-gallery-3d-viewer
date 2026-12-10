@@ -35,6 +35,11 @@ installAudioPathFix();
     padding: fitPadding * framingScale * (portraitPhone ? 0.9 : 1),
     portraitScale: base.scene?.fitPaddingPortraitScale ?? 1.25
   });
+  if (galleryLayout) {
+    camera.filmOffset = -1;
+    camera.updateProjectionMatrix();
+  }
+
   const adjustedInteraction = scaleZoomRange(base.interaction || {}, baseCameraZ, fitDistance);
   const interactions = createInteractionController(model, camera, renderer.domElement, adjustedInteraction, debug || {});
 
