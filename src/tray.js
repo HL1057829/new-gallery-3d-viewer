@@ -16,6 +16,7 @@ export function initTray({ accessories = [], loadAccessory = null, onUndo } = {}
   const tooltip = ensureTooltip();
   const portraitPhone = window.matchMedia('(max-width: 700px) and (orientation: portrait) and (pointer: coarse)');
   let gesture = null;
+  tray.classList.toggle('iphone-tray', /iPhone/i.test(navigator.userAgent));
   tray.classList.toggle('mobile-tray', /iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
 
   const actions = document.createElement('div');
