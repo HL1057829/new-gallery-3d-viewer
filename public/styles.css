@@ -171,12 +171,8 @@ canvas {
     transform: translateY(-24px);
   }
 
-  #tray .refresh {
+  #tray .tray-actions button {
     font-size: 98.5px;
-  }
-
-  #tray .undo {
-    font-size: 56px;
   }
 
   #tray.mobile-tray .tray-actions {
