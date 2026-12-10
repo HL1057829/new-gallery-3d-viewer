@@ -119,6 +119,7 @@ canvas {
     display: grid;
     grid-auto-rows: minmax(0, 1fr);
     align-items: center;
+    padding-block: 32px;
   }
 
   #tray img[data-object-id] {
