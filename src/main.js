@@ -36,7 +36,7 @@ installAudioPathFix();
   const fitPadding = base.scene?.fitPadding ?? 1.0;
   const framingScale = galleryLayout ? 1 / (0.729 * 1.05 ** 2) : 1;
   const iphonePortrait = portraitPhone && /iPhone/i.test(navigator.userAgent);
-  const phoneFramingScale = (portraitPhone ? 0.9 : 1) / (iphonePortrait ? 1.05 ** 2 : 1);
+  const phoneFramingScale = (portraitPhone ? 0.9 : 1) / (iphonePortrait ? 1.05 ** 2 * 0.95 : 1);
   const fitDistance = fitCameraToModel(camera, model, {
     padding: fitPadding * framingScale * phoneFramingScale,
     portraitScale: base.scene?.fitPaddingPortraitScale ?? 1.25
