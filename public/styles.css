@@ -187,13 +187,13 @@ canvas {
     padding-inline: 0;
   }
 
-  #tray:not(.mobile-tray) .refresh {
-    order: -2;
+  #tray:not(.mobile-tray) .undo {
+    order: 1;
     translate: 0 8px;
   }
 
-  #tray:not(.mobile-tray) .undo {
-    order: -1;
+  #tray:not(.mobile-tray) .refresh {
+    order: 2;
     translate: 0 -11px;
   }
 
