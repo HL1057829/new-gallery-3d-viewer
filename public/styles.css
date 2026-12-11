@@ -283,7 +283,7 @@ canvas {
 
   #tray img[data-object-id="plunger1"] {
     padding: 3px;
-    translate: -2px -4px;
+    translate: -2px -5px;
   }
 
   #tray .tray-actions {
