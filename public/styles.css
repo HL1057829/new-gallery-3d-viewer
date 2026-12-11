@@ -176,7 +176,7 @@ canvas {
   }
 
   #tray:not(.mobile-tray) {
-    top: -5px;
+    top: 5px;
   }
 
   #tray:not(.mobile-tray) .tray-actions {
