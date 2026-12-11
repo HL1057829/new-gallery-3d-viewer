@@ -44,6 +44,17 @@ installAudioPathFix();
   if (galleryLayout) {
     camera.filmOffset = -1;
     camera.updateProjectionMatrix();
+  } else if (iphonePortrait) {
+    const canvas = renderer.domElement;
+    const offsetPhoneFraming = () => {
+      const { width, height } = canvas.getBoundingClientRect();
+      if (!width || !height) return;
+      const halfFrustumHeight = Math.tan(MathUtils.degToRad(camera.getEffectiveFOV() / 2));
+      camera.filmOffset = -20 * halfFrustumHeight * camera.aspect * camera.getFilmWidth() / width;
+      camera.updateProjectionMatrix();
+    };
+    offsetPhoneFraming();
+    new ResizeObserver(offsetPhoneFraming).observe(canvas);
   }
 
   const adjustedInteraction = scaleZoomRange(base.interaction || {}, baseCameraZ, fitDistance);
