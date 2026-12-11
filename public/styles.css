@@ -189,12 +189,12 @@ canvas {
 
   #tray:not(.mobile-tray) .undo {
     order: 1;
-    translate: -6px 8px;
+    translate: -5px 8px;
   }
 
   #tray:not(.mobile-tray) .refresh {
     order: 2;
-    translate: -8px -11px;
+    translate: -7px -11px;
   }
 
   #tray.mobile-tray .tray-actions {
