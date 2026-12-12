@@ -19,6 +19,7 @@ export function initTray({ accessories = [], loadAccessory = null, onUndo } = {}
   tray.classList.toggle('iphone-tray', /iPhone/i.test(navigator.userAgent));
   tray.classList.toggle('mobile-tray', /iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
 
+  const playActionSound = createActionSound();
   const actions = document.createElement('div');
   actions.className = 'tray-actions';
 
@@ -29,14 +30,22 @@ export function initTray({ accessories = [], loadAccessory = null, onUndo } = {}
   undoBtn.title = 'Undo last placement';
   undoBtn.setAttribute('aria-label', 'Undo last placement');
   undoBtn.disabled = true;
-  undoBtn.addEventListener('click', () => onUndo?.());
+  undoBtn.addEventListener('click', () => {
+    onUndo?.();
+    playActionSound(520, 340);
+  });
 
   const refreshBtn = document.createElement('button');
   refreshBtn.type = 'button';
   refreshBtn.className = 'refresh';
   refreshBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5v6h-6m6 0a8 8 0 1 0-.8 5"/></svg>';
   refreshBtn.setAttribute('aria-label', 'Refresh');
-  refreshBtn.addEventListener('click', () => window.location.reload());
+  refreshBtn.addEventListener('click', () => {
+    playActionSound(440, 660);
+    refreshBtn.disabled = true;
+    // Let the cue finish before reloading disposes of the audio context.
+    window.setTimeout(() => window.location.reload(), 200);
+  });
   actions.append(undoBtn, refreshBtn);
   tray.appendChild(actions);
 
@@ -216,4 +225,35 @@ function ensureTooltip() {
     document.body.appendChild(tip);
   }
   return tip;
+}
+
+function createActionSound() {
+  let context;
+
+  return (startFrequency, endFrequency) => {
+    try {
+      context ??= new AudioContext();
+      if (context.state !== 'running') void context.resume().catch(() => {});
+
+      const tone = context.createOscillator();
+      const volume = context.createGain();
+      const start = context.currentTime;
+      const end = start + 0.13;
+      tone.frequency.setValueAtTime(startFrequency, start);
+      tone.frequency.exponentialRampToValueAtTime(endFrequency, end);
+      volume.gain.setValueAtTime(0.001, start);
+      volume.gain.exponentialRampToValueAtTime(0.10, start + 0.015);
+      volume.gain.exponentialRampToValueAtTime(0.001, end);
+      tone.connect(volume);
+      volume.connect(context.destination);
+      tone.onended = () => {
+        tone.disconnect();
+        volume.disconnect();
+      };
+      tone.start(start);
+      tone.stop(end);
+    } catch {
+      // Tray controls still work when browser audio is unavailable.
+    }
+  };
 }
