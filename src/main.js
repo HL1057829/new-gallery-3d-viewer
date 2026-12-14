@@ -71,11 +71,15 @@ installAudioPathFix();
     loadAccessory
   });
 
+  const rotateWhenIdle = galleryLayout && !document.getElementById('tray').classList.contains('mobile-tray')
+    ? createGalleryActivity(model)
+    : null;
   let previousTime = 0;
   renderer.setAnimationLoop((time) => {
     const delta = (time - previousTime) / 1000;
     previousTime = time;
     interactions.update(delta);
+    rotateWhenIdle?.(delta);
     renderer.render(scene, camera);
   });
 })();
@@ -161,4 +165,67 @@ function scaleForEntry(entry, baseSize, baseRadius, accessoryRadius) {
     ? baseRadius / accessoryRadius : 1;
   const finalScale = relativeScale * radiusRatio;
   return Number.isFinite(finalScale) && finalScale > 0 ? finalScale : undefined;
+}
+
+function createGalleryActivity(model) {
+  const key = 'spaces.gallery.gestures';
+  const pointers = new Set();
+  let lastActivity = performance.now();
+  let lastWheel = -Infinity;
+  let total = 0;
+  let persistent = true;
+  try {
+    total = Number(localStorage.getItem(key)) || 0;
+  } catch {
+    persistent = false;
+  }
+
+  function countGesture() {
+    total += 1;
+    try {
+      localStorage.setItem(key, String(total));
+    } catch {
+      persistent = false;
+    }
+  }
+
+  function releasePointers() {
+    pointers.clear();
+    lastActivity = performance.now();
+  }
+
+  window.addEventListener('pointerdown', event => {
+    if (!event.isTrusted) return;
+    if (!pointers.size) countGesture();
+    pointers.add(event.pointerId);
+    lastActivity = performance.now();
+  }, true);
+
+  function finishPointer(event) {
+    if (pointers.delete(event.pointerId)) lastActivity = performance.now();
+  }
+  window.addEventListener('pointerup', finishPointer, true);
+  window.addEventListener('pointercancel', finishPointer, true);
+  window.addEventListener('blur', releasePointers);
+  document.addEventListener('visibilitychange', releasePointers);
+  window.addEventListener('wheel', event => {
+    if (!event.isTrusted) return;
+    const now = performance.now();
+    if (!pointers.size && now - lastWheel > 500) countGesture();
+    lastWheel = now;
+    lastActivity = now;
+  }, { passive: true, capture: true });
+
+  window.addEventListener('keydown', event => {
+    if (event.code !== 'KeyI' || !event.shiftKey || event.repeat ||
+        event.metaKey || event.altKey || event.ctrlKey) return;
+    const warning = persistent ? '' : '\nBrowser storage unavailable. Count may be lost on reload.';
+    window.alert('SPACE/S · Gallery interactions: ' + total + warning);
+    lastActivity = performance.now();
+  });
+
+  return function rotateWhenIdle(delta) {
+    if (pointers.size || document.hidden || performance.now() - lastActivity < 60000) return;
+    model.rotation.y += Math.min(delta, 0.1) * (2 * Math.PI / 60);
+  };
 }
