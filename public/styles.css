@@ -194,6 +194,7 @@ canvas {
 
   #tray:not(.mobile-tray) .refresh {
     order: 2;
+    font-size: 75.6px;
     translate: -7px -11px;
   }
 
