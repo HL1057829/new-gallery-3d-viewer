@@ -87,6 +87,7 @@ export function createScene(sceneConfig = {}) {
     const { width, height } = portraitPhone.matches
       ? canvas.getBoundingClientRect()
       : getViewportSize();
+    if (!(width > 0 && height > 0)) return;
     camera.aspect = width / height;
     if (isIPhone && portraitPhone.matches) {
       camera.setViewOffset(width, height, 0, -10, width, height);
@@ -100,7 +101,19 @@ export function createScene(sceneConfig = {}) {
     renderer.setSize(width, height, !portraitPhone.matches);
   }
   window.addEventListener('resize', onResize);
-  if (isMobile) window.visualViewport?.addEventListener('resize', onResize);
+  if (isMobile) {
+    window.visualViewport?.addEventListener('resize', onResize);
+    window.addEventListener('pageshow', onResize);
+
+    // The QR scanner's in-app browser may resize the CSS viewport after
+    // its resize event. Keep the drawing buffer and projection synchronized
+    // with the actual portrait canvas whenever its layout changes.
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(() => {
+        if (portraitPhone.matches) onResize();
+      }).observe(canvas);
+    }
+  }
   onResize();
 
   return { scene, camera, renderer };
