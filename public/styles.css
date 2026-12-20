@@ -170,7 +170,7 @@ canvas {
     align-items: center;
     gap: 18px;
     color: #c8c8c8;
-    font: 300 14px/1.35 "Arial Narrow", "Liberation Sans Narrow", "Nimbus Sans Narrow", "Helvetica Neue", Arial, sans-serif;
+    font: 300 12px/1.35 "Arial Narrow", "Liberation Sans Narrow", "Nimbus Sans Narrow", "Helvetica Neue", Arial, sans-serif;
     pointer-events: none;
   }
 
