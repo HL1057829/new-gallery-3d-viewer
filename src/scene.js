@@ -88,7 +88,7 @@ export function createScene(sceneConfig = {}) {
       : getViewportSize();
     camera.aspect = width / height;
     if (isIPhone && portraitPhone.matches) {
-      camera.setViewOffset(width, height, 0, -10, width, height);
+      camera.setViewOffset(width, height, 0, -20, width, height);
     } else if (camera.view?.enabled) {
       camera.clearViewOffset();
     } else {
