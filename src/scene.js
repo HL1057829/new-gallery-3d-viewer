@@ -80,13 +80,20 @@ export function createScene(sceneConfig = {}) {
   scene.add(ambient);
 
   const portraitPhone = window.matchMedia('(max-width: 700px) and (orientation: portrait) and (pointer: coarse)');
+  const isIPhone = /iPhone/i.test(navigator.userAgent);
 
   function onResize() {
     const { width, height } = portraitPhone.matches
       ? canvas.getBoundingClientRect()
       : getViewportSize();
     camera.aspect = width / height;
-    camera.updateProjectionMatrix();
+    if (isIPhone && portraitPhone.matches) {
+      camera.setViewOffset(width, height, 0, -10, width, height);
+    } else if (camera.view?.enabled) {
+      camera.clearViewOffset();
+    } else {
+      camera.updateProjectionMatrix();
+    }
     renderer.setSize(width, height, !portraitPhone.matches);
   }
   window.addEventListener('resize', onResize);
