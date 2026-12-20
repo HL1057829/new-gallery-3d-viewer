@@ -170,7 +170,7 @@ canvas {
     align-items: center;
     gap: 18px;
     color: #c8c8c8;
-    font: 16px/1.35 "Arial Narrow", Arial, sans-serif;
+    font: 300 16px/1.35 "Helvetica Neue", Arial, sans-serif;
     pointer-events: none;
   }
 
@@ -180,8 +180,14 @@ canvas {
     text-align: center;
   }
 
+  .gallery-phone-link-copy strong {
+    font-weight: inherit;
+  }
+
   .gallery-phone-link img {
     display: block;
+    width: 84px;
+    height: auto;
     flex: none;
     image-rendering: pixelated;
   }
