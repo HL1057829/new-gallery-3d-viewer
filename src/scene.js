@@ -81,6 +81,7 @@ export function createScene(sceneConfig = {}) {
 
   const portraitPhone = window.matchMedia('(max-width: 700px) and (orientation: portrait) and (pointer: coarse)');
   const isIPhone = /iPhone/i.test(navigator.userAgent);
+  const galleryLayout = window.matchMedia('(min-width: 701px) and (orientation: landscape)');
 
   function onResize() {
     const { width, height } = portraitPhone.matches
@@ -89,6 +90,8 @@ export function createScene(sceneConfig = {}) {
     camera.aspect = width / height;
     if (isIPhone && portraitPhone.matches) {
       camera.setViewOffset(width, height, 0, -10, width, height);
+    } else if (!isMobile && galleryLayout.matches) {
+      camera.setViewOffset(width, height, 0, -20, width, height);
     } else if (camera.view?.enabled) {
       camera.clearViewOffset();
     } else {
