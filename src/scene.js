@@ -116,28 +116,28 @@ export function createScene(sceneConfig = {}) {
   }
   onResize();
 
-  if (isIPhone) {
-    // The iPhone QR scanner's browser can settle its viewport after the
+  if (isIPhone || /Android/i.test(navigator.userAgent)) {
+    // A phone's QR scanner browser can settle its viewport after the
     // first resize/pageshow events, while the WebGL canvas is already visible.
     // Reapply the actual canvas dimensions after layout and toolbar animation.
-    // No gallery, Android or iPad behavior is changed.
+    // Gallery, landscape and iPad behavior is unchanged.
     let settlingTimers = [];
-    function syncIPhonePortrait() {
+    function syncPhonePortrait() {
       if (portraitPhone.matches) onResize();
     }
-    function settleIPhoneViewport() {
+    function settlePhoneViewport() {
       settlingTimers.forEach(clearTimeout);
       settlingTimers = [];
       if (!portraitPhone.matches) return;
-      requestAnimationFrame(() => requestAnimationFrame(syncIPhonePortrait));
+      requestAnimationFrame(() => requestAnimationFrame(syncPhonePortrait));
       settlingTimers = [100, 300, 750, 1500, 2500].map(delay =>
-        setTimeout(syncIPhonePortrait, delay)
+        setTimeout(syncPhonePortrait, delay)
       );
     }
-    settleIPhoneViewport();
-    window.addEventListener('pageshow', settleIPhoneViewport);
+    settlePhoneViewport();
+    window.addEventListener('pageshow', settlePhoneViewport);
     if (document.readyState !== 'complete') {
-      window.addEventListener('load', settleIPhoneViewport, { once: true });
+      window.addEventListener('load', settlePhoneViewport, { once: true });
     }
   }
 
