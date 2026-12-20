@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 export default defineConfig({
-  base: '/new-gallery-3d-viewer/',
+  base: './',
   resolve: {
     alias: {
       os: resolve(__dirname, 'src/shims/os.js')
