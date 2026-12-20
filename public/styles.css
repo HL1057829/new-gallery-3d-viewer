@@ -296,6 +296,10 @@ canvas {
     translate: -8px 0;
   }
 
+  #tray.iphone-tray .tray-actions path {
+    stroke-width: 2.25px;
+  }
+
   #tray.iphone-tray .undo svg {
     translate: 5px 0;
   }
