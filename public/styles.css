@@ -229,13 +229,13 @@ canvas {
 
   #tray:not(.mobile-tray) .undo {
     order: 1;
-    translate: -5px 8px;
+    translate: -3px 8px;
   }
 
   #tray:not(.mobile-tray) .refresh {
     order: 2;
     font-size: 75.6px;
-    translate: -7px -11px;
+    translate: -5px -11px;
   }
 
   #tray.mobile-tray .tray-actions {
