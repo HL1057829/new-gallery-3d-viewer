@@ -190,6 +190,7 @@ canvas {
     height: auto;
     flex: none;
     image-rendering: pixelated;
+    filter: brightness(85%); /* Soften the white QR background without changing its quiet zone. */
   }
 
   #tray {
