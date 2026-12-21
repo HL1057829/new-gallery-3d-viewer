@@ -242,6 +242,7 @@ canvas {
   }
 
   #tray:not(.mobile-tray) img[data-object-id="rabbit_ear"] {
+    translate: 0 3px;
     transform: scaleY(1.07);
   }
 
