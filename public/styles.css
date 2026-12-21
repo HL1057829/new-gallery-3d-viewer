@@ -343,7 +343,7 @@ canvas {
   }
 
   #tray.iphone-tray .tray-actions {
-    translate: -8px 0;
+    translate: -8px -1px;
   }
 
   #tray.iphone-tray .tray-actions path {
