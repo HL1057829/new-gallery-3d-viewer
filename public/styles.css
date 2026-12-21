@@ -270,7 +270,7 @@ canvas {
 
   #tray:not(.mobile-tray) img[data-object-id="full_face"] {
     translate: 0 -6px;
-    transform: scale(1.50, 1.35);
+    transform: scale(1.42, 1.42);
   }
 
   #tray:not(.mobile-tray) img[data-object-id="half_face"] {
