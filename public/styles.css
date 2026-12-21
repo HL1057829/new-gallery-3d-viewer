@@ -354,6 +354,10 @@ canvas {
     translate: 8px 0;
   }
 
+  #tray.iphone-tray .refresh svg {
+    translate: -1px 0;
+  }
+
   #tray .tray-actions button {
     height: 56px;
     font-size: clamp(30px, 10vw, 48px);
