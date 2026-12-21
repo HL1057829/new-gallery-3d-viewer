@@ -36,14 +36,13 @@ export function createScene(sceneConfig = {}) {
   const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
   // Antialiasing plus a high device-pixel-ratio framebuffer is expensive on
-  // iOS Safari. Keep desktop unchanged, but use a bounded mobile framebuffer.
+  // iOS Safari, so use antialiasing only on non-mobile devices.
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: !isMobile,
     alpha: true,
     powerPreference: 'high-performance'
   });
-  renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5));
   renderer.setClearColor(new THREE.Color(background), 0);
 
   const scene = new THREE.Scene();
@@ -88,6 +87,10 @@ export function createScene(sceneConfig = {}) {
       ? canvas.getBoundingClientRect()
       : getViewportSize();
     if (!(width > 0 && height > 0)) return;
+    const pixelRatioCap = galleryLayout.matches ? 2 : 1.5;
+    const pixelRatio = isMobile ? 1 : Math.min(window.devicePixelRatio, pixelRatioCap);
+    if (renderer.getPixelRatio() !== pixelRatio) renderer.setPixelRatio(pixelRatio);
+
     camera.aspect = width / height;
     if (isIPhone && portraitPhone.matches) {
       camera.setViewOffset(width, height, 0, -10, width, height);
