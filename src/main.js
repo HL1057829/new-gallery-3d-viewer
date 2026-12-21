@@ -32,7 +32,8 @@ installAudioPathFix();
 
   const baseCameraZ = camera.position.z;
   const portraitPhone = window.matchMedia('(max-width: 700px) and (orientation: portrait) and (pointer: coarse)').matches;
-  const galleryLayout = window.matchMedia('(min-width: 701px) and (orientation: landscape)').matches;
+  const galleryViewport = window.matchMedia('(min-width: 701px) and (orientation: landscape)');
+  const galleryLayout = galleryViewport.matches;
   const fitPadding = base.scene?.fitPadding ?? 1.0;
   const framingScale = galleryLayout ? 1 / (0.729 * 1.05 ** 2) : 1;
   const iphonePortrait = portraitPhone && /iPhone/i.test(navigator.userAgent);
@@ -71,8 +72,8 @@ installAudioPathFix();
     loadAccessory
   });
 
-  const rotateWhenIdle = galleryLayout && !document.getElementById('tray').classList.contains('mobile-tray')
-    ? createGalleryActivity(model)
+  const rotateWhenIdle = !document.getElementById('tray').classList.contains('mobile-tray')
+    ? createGalleryActivity(model, galleryViewport)
     : null;
   let previousTime = 0;
   renderer.setAnimationLoop((time) => {
@@ -167,35 +168,30 @@ function scaleForEntry(entry, baseSize, baseRadius, accessoryRadius) {
   return Number.isFinite(finalScale) && finalScale > 0 ? finalScale : undefined;
 }
 
-function createGalleryActivity(model) {
-  const pointers = new Set();
+function createGalleryActivity(model, galleryViewport) {
+  const idleDelay = 60000;
   let lastActivity = performance.now();
 
-  function releasePointers() {
-    pointers.clear();
+  function resetIdleTimer() {
     lastActivity = performance.now();
   }
 
-  window.addEventListener('pointerdown', event => {
-    if (!event.isTrusted) return;
-    pointers.add(event.pointerId);
-    lastActivity = performance.now();
-  }, true);
-
-  function finishPointer(event) {
-    if (pointers.delete(event.pointerId)) lastActivity = performance.now();
+  function noteInput(event) {
+    if (event.isTrusted) resetIdleTimer();
   }
-  window.addEventListener('pointerup', finishPointer, true);
-  window.addEventListener('pointercancel', finishPointer, true);
-  window.addEventListener('blur', releasePointers);
-  document.addEventListener('visibilitychange', releasePointers);
-  window.addEventListener('wheel', event => {
-    if (!event.isTrusted) return;
-    lastActivity = performance.now();
+
+  for (const type of ['pointerdown', 'pointerup', 'pointercancel', 'lostpointercapture', 'wheel']) {
+    window.addEventListener(type, noteInput, { passive: true, capture: true });
+  }
+  window.addEventListener('pointermove', event => {
+    if (event.buttons || event.pointerType === 'touch') noteInput(event);
   }, { passive: true, capture: true });
+  window.addEventListener('blur', resetIdleTimer);
+  document.addEventListener('visibilitychange', resetIdleTimer);
+  galleryViewport.addEventListener('change', resetIdleTimer);
 
   return function rotateWhenIdle(delta) {
-    if (pointers.size || document.hidden || performance.now() - lastActivity < 60000) return;
+    if (!galleryViewport.matches || document.hidden || performance.now() - lastActivity < idleDelay) return;
     model.rotation.y += Math.min(delta, 0.1) * (2 * Math.PI / 60);
   };
 }
