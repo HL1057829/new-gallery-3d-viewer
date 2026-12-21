@@ -242,7 +242,7 @@ canvas {
   }
 
   #tray:not(.mobile-tray) img[data-object-id="plunger1"] {
-    transform: none;
+    transform: scale(0.95, 1.05);
   }
 }
 
