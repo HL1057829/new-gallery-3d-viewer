@@ -155,47 +155,7 @@ canvas {
   padding-bottom: 12px;
 }
 
-.gallery-phone-link {
-  display: none;
-}
-
 @media (min-width: 701px) and (orientation: landscape) {
-  #tray:not(.mobile-tray) ~ .gallery-phone-link {
-    position: fixed;
-    z-index: 3;
-    left: 50%;
-    bottom: 24px;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    color: #c8c8c8;
-    font: 300 12px/1.35 "Arial Narrow", "Liberation Sans Narrow", "Nimbus Sans Narrow", "Helvetica Neue", Arial, sans-serif;
-    pointer-events: none;
-  }
-
-  .gallery-phone-link-copy {
-    display: grid;
-    gap: 3px;
-    text-align: center;
-  }
-
-  .gallery-phone-link-copy strong {
-    font-weight: inherit;
-  }
-
-  .gallery-phone-link img {
-    display: block;
-    width: 55px;
-    height: auto;
-    flex: none;
-    image-rendering: pixelated;
-    filter: brightness(85%);
-    /* Trim one of the four quiet-zone modules per edge, retaining the QR pattern. */
-    clip-path: inset(3.0303%);
-    transform: scale(1.064516);
-  }
-
   #tray {
     left: 56px;
     display: grid;
