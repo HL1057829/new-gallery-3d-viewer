@@ -337,6 +337,11 @@ canvas {
     width: 100%;
   }
 
+  #tray.iphone-tray {
+    padding-top: 21px;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom));
+  }
+
   #tray.iphone-tray .tray-actions {
     translate: -8px 0;
   }
