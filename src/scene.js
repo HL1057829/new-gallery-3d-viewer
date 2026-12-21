@@ -98,7 +98,7 @@ export function createScene(sceneConfig = {}) {
     if (isIPhone && portraitPhone.matches) {
       camera.setViewOffset(width, height, 0, -10, width, height);
     } else if (isGalleryMonitor) {
-      camera.setViewOffset(width, height, 0, -20, width, height);
+      camera.setViewOffset(width, height, 0, -40, width, height);
     } else if (camera.view?.enabled) {
       camera.clearViewOffset();
     } else {
