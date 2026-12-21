@@ -87,14 +87,17 @@ export function createScene(sceneConfig = {}) {
       ? canvas.getBoundingClientRect()
       : getViewportSize();
     if (!(width > 0 && height > 0)) return;
-    const pixelRatioCap = galleryLayout.matches ? 2 : 1.5;
+    const isGalleryMonitor = !isMobile && galleryLayout.matches;
+    ambient.intensity = lightsConfig.ambient.intensity * (isGalleryMonitor ? 0.925 : 1);
+
+    const pixelRatioCap = isGalleryMonitor ? 2 : 1.5;
     const pixelRatio = isMobile ? 1 : Math.min(window.devicePixelRatio, pixelRatioCap);
     if (renderer.getPixelRatio() !== pixelRatio) renderer.setPixelRatio(pixelRatio);
 
     camera.aspect = width / height;
     if (isIPhone && portraitPhone.matches) {
       camera.setViewOffset(width, height, 0, -10, width, height);
-    } else if (!isMobile && galleryLayout.matches) {
+    } else if (isGalleryMonitor) {
       camera.setViewOffset(width, height, 0, -20, width, height);
     } else if (camera.view?.enabled) {
       camera.clearViewOffset();
