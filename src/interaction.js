@@ -17,6 +17,7 @@
  * @param {number} [interactionConfig.yAxisMultiplier]
  * @param {number} [interactionConfig.minAngularSpeed]
  * @param {number} [interactionConfig.initialYawSpin]
+ * @param {boolean} [interactionConfig.clockwiseStartupSpin]
  * @param {number} [interactionConfig.uprightStrength]
  * @param {number} [interactionConfig.uprightThreshold]
  * @param {Object} [debugConfig]
@@ -42,6 +43,7 @@ export function createInteractionController(
     yAxisMultiplier = 1.0,
     minAngularSpeed = 0.0,
     initialYawSpin = 0.0,
+    clockwiseStartupSpin = false,
     uprightStrength = 0.0,
     uprightThreshold = 0.0,
     touchSpinBoost = 1.0
@@ -68,11 +70,9 @@ export function createInteractionController(
   let pinchStartDistance = 0;
   const activePointers = new Map();
 
-  // Idle spin: give a gentle initial impulse
-  velocityX = idleSpinImpulse;
-  // Add optional initial yaw spin that follows the same friction rules
-  velocityX += initialYawSpin;
-  debugLog('idle spin impulse applied', { velocityX });
+  const startupSpin = idleSpinImpulse + initialYawSpin;
+  velocityX = clockwiseStartupSpin ? -Math.abs(startupSpin) : startupSpin;
+  debugLog('startup spin applied', { velocityX });
 
   function onPointerDown(event) {
     if (!enabled) return;
@@ -145,7 +145,7 @@ export function createInteractionController(
 
   }
 
-  function onPointerUp() {
+  function onPointerUp(event) {
     if (!enabled) return;
     activePointers.delete(event.pointerId);
     const points = Array.from(activePointers.values());
@@ -192,9 +192,10 @@ export function createInteractionController(
 
   debugLog('listeners attached');
 
-  function update(delta) {
-    // Apply angular velocity to model (yaw/pitch)
-    model.rotation.y += velocityX * delta;
+  function update(delta, idleYawDelta) {
+    // Idle rotation takes over yaw from any remaining swipe momentum.
+    if (idleYawDelta !== undefined) velocityX = 0;
+    model.rotation.y += idleYawDelta ?? velocityX * delta;
     model.rotation.x += velocityY * delta;
     // Lock roll; no changes to model.rotation.z
 
