@@ -59,8 +59,12 @@ installAudioPathFix();
     new ResizeObserver(offsetPhoneFraming).observe(canvas);
   }
 
+  const mobileTray = document.getElementById('tray').classList.contains('mobile-tray');
   const adjustedInteraction = scaleZoomRange(base.interaction || {}, baseCameraZ, fitDistance);
-  const interactions = createInteractionController(model, camera, renderer.domElement, adjustedInteraction, debug || {});
+  const interactions = createInteractionController(model, camera, renderer.domElement, {
+    ...adjustedInteraction,
+    clockwiseStartupSpin: isIPhone || (galleryLayout && !mobileTray)
+  }, debug || {});
 
   const drag = initDrag({
     scene, camera, renderer, interaction: interactions, accessories,
@@ -73,16 +77,14 @@ installAudioPathFix();
     loadAccessory
   });
 
-  const mobileTray = document.getElementById('tray').classList.contains('mobile-tray');
-  const rotateWhenIdle = isIPhone || !mobileTray
-    ? createGalleryActivity(model, galleryViewport, isIPhone)
+  const getIdleYawDelta = isIPhone || !mobileTray
+    ? createGalleryActivity(galleryViewport, isIPhone)
     : null;
   let previousTime = 0;
   renderer.setAnimationLoop((time) => {
     const delta = (time - previousTime) / 1000;
     previousTime = time;
-    interactions.update(delta);
-    rotateWhenIdle?.(delta);
+    interactions.update(delta, getIdleYawDelta?.(delta));
     renderer.render(scene, camera);
   });
 })();
@@ -170,7 +172,7 @@ function scaleForEntry(entry, baseSize, baseRadius, accessoryRadius) {
   return Number.isFinite(finalScale) && finalScale > 0 ? finalScale : undefined;
 }
 
-function createGalleryActivity(model, galleryViewport, isIPhone) {
+function createGalleryActivity(galleryViewport, isIPhone) {
   const idleDelay = 60000;
   let lastActivity = performance.now();
 
@@ -192,9 +194,9 @@ function createGalleryActivity(model, galleryViewport, isIPhone) {
   document.addEventListener('visibilitychange', resetIdleTimer);
   galleryViewport.addEventListener('change', resetIdleTimer);
 
-  return function rotateWhenIdle(delta) {
+  return function getIdleYawDelta(delta) {
     if (document.hidden || (!isIPhone && !galleryViewport.matches)) return;
     if (performance.now() - lastActivity < idleDelay) return;
-    model.rotation.y -= Math.min(delta, 0.1) * (2 * Math.PI / 60);
+    return -Math.min(delta, 0.1) * (2 * Math.PI / 60);
   };
 }
