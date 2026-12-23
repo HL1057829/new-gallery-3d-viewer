@@ -192,6 +192,6 @@ function createGalleryActivity(model, galleryViewport) {
 
   return function rotateWhenIdle(delta) {
     if (!galleryViewport.matches || document.hidden || performance.now() - lastActivity < idleDelay) return;
-    model.rotation.y += Math.min(delta, 0.1) * (2 * Math.PI / 60);
+    model.rotation.y -= Math.min(delta, 0.1) * (2 * Math.PI / 60);
   };
 }
