@@ -36,7 +36,8 @@ installAudioPathFix();
   const galleryLayout = galleryViewport.matches;
   const fitPadding = base.scene?.fitPadding ?? 1.0;
   const framingScale = galleryLayout ? 1 / (0.729 * 1.05 ** 2) : 1;
-  const iphonePortrait = portraitPhone && /iPhone/i.test(navigator.userAgent);
+  const isIPhone = /iPhone/i.test(navigator.userAgent);
+  const iphonePortrait = portraitPhone && isIPhone;
   const phoneFramingScale = (portraitPhone ? 0.9 : 1) / (iphonePortrait ? 1.05 ** 2 * 0.95 : 1);
   const fitDistance = fitCameraToModel(camera, model, {
     padding: fitPadding * framingScale * phoneFramingScale,
@@ -72,8 +73,9 @@ installAudioPathFix();
     loadAccessory
   });
 
-  const rotateWhenIdle = !document.getElementById('tray').classList.contains('mobile-tray')
-    ? createGalleryActivity(model, galleryViewport)
+  const mobileTray = document.getElementById('tray').classList.contains('mobile-tray');
+  const rotateWhenIdle = isIPhone || !mobileTray
+    ? createGalleryActivity(model, galleryViewport, isIPhone)
     : null;
   let previousTime = 0;
   renderer.setAnimationLoop((time) => {
@@ -168,7 +170,7 @@ function scaleForEntry(entry, baseSize, baseRadius, accessoryRadius) {
   return Number.isFinite(finalScale) && finalScale > 0 ? finalScale : undefined;
 }
 
-function createGalleryActivity(model, galleryViewport) {
+function createGalleryActivity(model, galleryViewport, isIPhone) {
   const idleDelay = 60000;
   let lastActivity = performance.now();
 
@@ -191,7 +193,8 @@ function createGalleryActivity(model, galleryViewport) {
   galleryViewport.addEventListener('change', resetIdleTimer);
 
   return function rotateWhenIdle(delta) {
-    if (!galleryViewport.matches || document.hidden || performance.now() - lastActivity < idleDelay) return;
+    if (document.hidden || (!isIPhone && !galleryViewport.matches)) return;
+    if (performance.now() - lastActivity < idleDelay) return;
     model.rotation.y -= Math.min(delta, 0.1) * (2 * Math.PI / 60);
   };
 }
