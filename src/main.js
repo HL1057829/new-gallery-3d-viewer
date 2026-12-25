@@ -63,7 +63,7 @@ installAudioPathFix();
   const adjustedInteraction = scaleZoomRange(base.interaction || {}, baseCameraZ, fitDistance);
   const interactions = createInteractionController(model, camera, renderer.domElement, {
     ...adjustedInteraction,
-    clockwiseStartupSpin: isIPhone || (galleryLayout && !mobileTray)
+    clockwiseStartupSpin: isIPhone
   }, debug || {});
 
   const drag = initDrag({
@@ -197,6 +197,7 @@ function createGalleryActivity(galleryViewport, isIPhone) {
   return function getIdleYawDelta(delta) {
     if (document.hidden || (!isIPhone && !galleryViewport.matches)) return;
     if (performance.now() - lastActivity < idleDelay) return;
-    return -Math.min(delta, 0.1) * (2 * Math.PI / 60);
+    const direction = isIPhone ? -1 : 1;
+    return direction * Math.min(delta, 0.1) * (2 * Math.PI / 60);
   };
 }
