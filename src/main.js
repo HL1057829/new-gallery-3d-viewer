@@ -63,7 +63,7 @@ installAudioPathFix();
   const adjustedInteraction = scaleZoomRange(base.interaction || {}, baseCameraZ, fitDistance);
   const interactions = createInteractionController(model, camera, renderer.domElement, {
     ...adjustedInteraction,
-    clockwiseStartupSpin: isIPhone
+    clockwiseStartupSpin: isIPhone || (galleryLayout && !mobileTray)
   }, debug || {});
 
   const drag = initDrag({
